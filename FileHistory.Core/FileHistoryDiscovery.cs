@@ -119,10 +119,19 @@ namespace FileHistory.Core
             var match = FileHistoryRegex.Match(filename);
             if (match.Success)
             {
+				var name = match.Groups["name"].Value;
+
+                // edge case when there is an empty name followed by space and timestamp
+                // for example "\\server\somepath\ (2025_06_09 17_30_52 UTC).rels"
+                if (string.IsNullOrEmpty(name))
+				{
+					name = " ";
+				}
+
                 return new FileHistoryFile(
                     fileSystem,
                     filename,
-                    match.Groups["name"].Value,
+                    name,
                     match.Groups["ext"].Success ? match.Groups["ext"].Value : string.Empty,
                     match.Groups["ts"].Value,
                     ParseTimestamp(match.Groups["ts"].Value));

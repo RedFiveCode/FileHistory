@@ -328,14 +328,17 @@ namespace FileHistory.Test
         [TestMethod]
         public void GetFileDetails_FileWithoutExtension_Returns_ValidObject()
         {
+            // Arrange
             var mockFileSystem = new MockFileSystem();
 
             MockFileSystemHelper.AddToFileSystem(mockFileSystem, @"\\server\somepath\filename (2016_07_07 18_56_08 UTC)", new DateTime(2016, 7, 7, 18, 56, 8));
 
             var target = new FileHistoryDiscovery(mockFileSystem);
 
+            // Act
             var result = target.GetFileDetails(@"\\server\somepath\filename (2016_07_07 18_56_08 UTC)");
 
+            // Assert
             Assert.IsNotNull(result);
 
             Assert.AreEqual(@"\\server\somepath\filename (2016_07_07 18_56_08 UTC)", result.FullPath);
@@ -398,6 +401,30 @@ namespace FileHistory.Test
             
             Assert.IsNotNull(result);
             Assert.AreEqual(string.Empty, result.Extension);
+        }
+
+        [TestMethod]
+        public void GetFileDetails_FileWithEmptyName_ReturnsValidObject()
+        {
+            // Arrange
+            var filename = @"\\server\somepath\ (2016_07_07 18_56_08 UTC)";
+
+            var mockFileSystem = new MockFileSystem();
+
+            MockFileSystemHelper.AddToFileSystem(mockFileSystem, filename, new DateTime(2016, 7, 7, 18, 56, 8));
+
+            var target = new FileHistoryDiscovery(mockFileSystem);
+
+            // Act
+            var result = target.GetFileDetails(filename);
+
+            // Assert
+            Assert.IsNotNull(result);
+
+            Assert.AreEqual(@"\\server\somepath\ (2016_07_07 18_56_08 UTC)", result.FullPath);
+            Assert.AreEqual(" ", result.Name);
+            Assert.AreEqual("2016_07_07 18_56_08 UTC", result.Time);
+            Assert.AreEqual(String.Empty, result.Extension);
         }
 
         private void AssertGroup(FileHistoryGroup group, string expectedFoldername, string expectedFilename, int expectedCount)
