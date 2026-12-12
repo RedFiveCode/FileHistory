@@ -9,10 +9,16 @@ namespace FileHistory.Core
 {
 	public class FileHistoryDiscovery
 	{
+        // "name" may be empty; space before '(' is the separator and not part of the name
+        // Examples:
+        // "\\server\somepath\ (2025_06_09 17_30_52 UTC).rels"
+        // "\\server\somepath\filename (2025_06_09 17_30_52 UTC).rels"
+        // "\\server\somepath\file name (2025_06_09 17_30_52 UTC).rels"
         private static readonly Regex FileHistoryRegex = new(
             @".*\\(?<name>.*?) \((?<ts>\d\d\d\d_\d\d_\d\d \d\d_\d\d_\d\d UTC)\)(?<ext>\..*)?",
             RegexOptions.Compiled);
 
+        // "(2025_06_09 17_30_52 UTC)"
         private static readonly Regex TimestampRegex = new(
             @"(?<year>\d\d\d\d)_(?<month>\d\d)_(?<day>\d\d) (?<hour>\d\d)_(?<minute>\d\d)_(?<second>\d\d)",
             RegexOptions.Compiled);
@@ -121,12 +127,9 @@ namespace FileHistory.Core
             {
 				var name = match.Groups["name"].Value;
 
-                // edge case when there is an empty name followed by space and timestamp
-                // for example "\\server\somepath\ (2025_06_09 17_30_52 UTC).rels"
-                if (string.IsNullOrEmpty(name))
-				{
-					name = " ";
-				}
+				// edge case when there is an empty name followed by space and timestamp
+				// for example "\\server\somepath\ (2025_06_09 17_30_52 UTC).rels"
+				name = string.IsNullOrEmpty(name) ? " " : name;
 
                 return new FileHistoryFile(
                     fileSystem,
