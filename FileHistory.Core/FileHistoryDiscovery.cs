@@ -15,12 +15,12 @@ namespace FileHistory.Core
         // "\\server\somepath\filename (2025_06_09 17_30_52 UTC).rels"
         // "\\server\somepath\file name (2025_06_09 17_30_52 UTC).rels"
         private static readonly Regex FileHistoryRegex = new(
-            @".*\\(?<name>.*?) \((?<ts>\d\d\d\d_\d\d_\d\d \d\d_\d\d_\d\d UTC)\)(?<ext>\..*)?",
-            RegexOptions.Compiled);
+            @".*\\(?<name>.*?) \((?<ts>\d{4}_\d{2}_\d{2} \d{2}_\d{2}_\d{2} UTC)\)(?<ext>\..*)?",
+			RegexOptions.Compiled);
 
         // "(2025_06_09 17_30_52 UTC)"
         private static readonly Regex TimestampRegex = new(
-            @"(?<year>\d\d\d\d)_(?<month>\d\d)_(?<day>\d\d) (?<hour>\d\d)_(?<minute>\d\d)_(?<second>\d\d)",
+            @"(?<year>\d{4})_(?<month>\d{2})_(?<day>\d{2}) (?<hour>\d{2})_(?<minute>\d{2})_(?<second>\d{2})",
             RegexOptions.Compiled);
 
         private readonly IFileSystem fileSystem;
